@@ -1002,6 +1002,7 @@ document.addEventListener('fullscreenchange',()=>$('#fs').setAttribute('aria-pre
  sp.addEventListener('keydown',e=>{const w=$('#viewPane').getBoundingClientRect().width;if(e.key==='ArrowLeft'){e.preventDefault();setPV(w+24)}else if(e.key==='ArrowRight'){e.preventDefault();setPV(w-24)}});
  sp.ondblclick=()=>{work.style.removeProperty('--pvw');try{localStorage.removeItem('phab-pvw')}catch{}}}
 const toURL=c=>new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/png'));
+const packName=()=>'PHabrika_'+(((window._dn||'').trim()||'Untitled design').replace(/[\\/:*?"<>|\x00-\x1f]+/g,'').replace(/\s+/g,'_').replace(/^[._]+|[._]+$/g,'').slice(0,80)||'Untitled_design');
 const slug=t=>(t||'untitled-design').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'design';
 const dlLink=(url,name,label,cls='btn')=>`<a class="${cls}" href="${url}" download="${esc(name)}">${label}</a>`;
 const txtURL=t=>URL.createObjectURL(new Blob([t],{type:'text/plain'}));
@@ -1239,7 +1240,7 @@ async function runExport(btn){const out=$('#exout'),label=btn.textContent;btn.di
   let n=0;for(const L of vis()){if(L.type!=='img'||L.gen)continue;n++;if(L.file)files.push({path:`artwork/${String(n).padStart(2,'0')}_${L.file.name.replace(/[^\w.\-]+/g,'_')}`,blob:L.file,label:'Original: '+L.name,info:'As uploaded',extra:true});
    if(!L.bgOff&&L.src)files.push({path:`artwork/${String(n).padStart(2,'0')}_${slug(L.name)}_background-removed.png`,blob:await blobOf(L.src),label:'Background removed: '+L.name,info:'PNG with transparency',extra:true})}
  }catch(err){console.error(err);errs.push('Export failed: '+err.message)}
- btn.disabled=false;btn.textContent=label;files.forEach(f=>f.url=URL.createObjectURL(f.blob));const folder=`${base}_print-pack`;
+ btn.disabled=false;btn.textContent=label;files.forEach(f=>f.url=URL.createObjectURL(f.blob));const folder=packName();
  out.innerHTML=`${errs.map(e=>`<p class="warn">${esc(e)}</p>`).join('')}${files.length?`<h3 style="margin-top:6px">Files</h3>
   <div class="dl">${window.showDirectoryPicker?'<button class="primary" id="saveDir">Save to folder…</button>':''}<button class="${window.showDirectoryPicker?'':'primary'}" id="zipAll">Download all (.zip)</button></div>
   <ul class="flist">${files.map(f=>{const ext=f.path.split('.').pop();return`<li>${f.thumb&&ext==='png'?`<img src="${f.url}" alt="">`:`<span class="fic">${esc(ext)}</span>`}<span><b>${esc(f.label)}</b><small>${esc(f.info||'')}</small></span>${dlLink(f.url,f.path.split('/').pop(),'Download','btn chip')}</li>`}).join('')}</ul>`:''}`;
