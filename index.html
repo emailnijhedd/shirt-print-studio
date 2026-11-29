@@ -1215,17 +1215,17 @@ async function photoShot(set,view,H){const g=PM4[set][view],[ph,uvI,smI,mark]=aw
   for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x;if(Pc[i]===1||Pc[i]===2){const xn=(x-x0)/(x1-x0),yn=(y-y0)/(y1-y0);U[i]=lut2(g.ls,xn,yn);V[i]=lut2(g.lt,xn,yn)}}}
  const k=H/gh,W=Math.round(gw*k);H=Math.round(H);const c=mk(W,H),x=c.getContext('2d');x.drawImage(ph,0,0,W,H);const bd=x.getImageData(0,0,W,H),b=bd.data;
  const R=Math.max(10,7*k*1.5),arts=[null];for(const id of['front','back','rs','ls']){const p=PIECES.find(q=>q.id===id);if(!p||!p.w){arts.push(null);continue}const a=renderArea(p,{x:p.x,y:p.y,w:p.w,h:p.h},R*2.54),d=a.getContext('2d').getImageData(0,0,a.width,a.height).data;arts.push({d,w:a.width,h:a.height})}
- const gc=new THREE.Color(garment),dark=gc.r+gc.g+gc.b<.2,G0=gc.r*255,G1=gc.g*255,G2=gc.b*255;
+ const gc=new THREE.Color(garment),dark=gc.r+gc.g+gc.b<.2,G0=gc.r*255,G1=gc.g*255,G2=gc.b*255;let TW=null;if(!dark){const wi=await imgL(`${set}/${view}_w.jpg`).catch(()=>null);if(wi){const tc=mk(W,H),tx=tc.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(wi,0,0,W,H);TW=tx.getImageData(0,0,W,H).data}}
  const FX={cotton:{st:.13,t:9,sh:0},poly:{st:.05,t:7,sh:.5},drifit:{st:.34,t:13,sh:.32}}[fabric]||{st:.1,t:9,sh:0},ft=await imgL(`m/fab_${fabric}.png`).catch(()=>null);let FD=null,FW=0;if(ft){FW=ft.width;const fc=mk(FW,ft.height);fc.getContext('2d').drawImage(ft,0,0);FD=fc.getContext('2d').getImageData(0,0,FW,ft.height).data}const fsc=FW/(FX.t*k*.9),GL=(.299*gc.r+.587*gc.g+.114*gc.b),FST=FX.st*(1-.6*GL);
  for(let y=0;y<H;y++){const fy=Math.min(gh-1.001,Math.max(0,(y+.5)/k-.5)),y0=fy|0,wy=fy-y0;
   for(let xx=0;xx<W;xx++){const o=(y*W+xx)*4,fx=Math.min(gw-1.001,Math.max(0,(xx+.5)/k-.5)),x0=fx|0,wx=fx-x0,i00=y0*gw+x0,i10=i00+1,i01=i00+gw,i11=i01+1,w00=(1-wx)*(1-wy),w10=wx*(1-wy),w01=(1-wx)*wy,w11=wx*wy;
    const m=M[i00]*w00+M[i10]*w10+M[i01]*w01+M[i11]*w11;if(m<.004){b[o+3]=0;continue}
    const r=S[i00]*w00+S[i10]*w10+S[i01]*w01+S[i11]*w11;
-   if(!dark){const s=r<=1?.93*(.42+.58*Math.max(0,r)):.93+.07*(1-Math.exp(-(r-1)*1.6));b[o]=G0*s;b[o+1]=G1*s;b[o+2]=G2*s}
+   const tw=TW?TW[o]/200:0;if(TW&&!dark){const s=Math.min(1.27,tw);b[o]=Math.min(255,G0*s);b[o+1]=Math.min(255,G1*s);b[o+2]=Math.min(255,G2*s)}else if(!dark){const s=r<=1?.93*(.42+.58*Math.max(0,r)):.93+.07*(1-Math.exp(-(r-1)*1.6));b[o]=G0*s;b[o+1]=G1*s;b[o+2]=G2*s}
    const ni=wx<.5?(wy<.5?i00:i01):(wy<.5?i10:i11),pc=Pc[ni],A_=pc&&arts[pc];
    if(A_){let su=0,sv=0,sw=0;if(Pc[i00]===pc){su+=U[i00]*w00;sv+=V[i00]*w00;sw+=w00}if(Pc[i10]===pc){su+=U[i10]*w10;sv+=V[i10]*w10;sw+=w10}if(Pc[i01]===pc){su+=U[i01]*w01;sv+=V[i01]*w01;sw+=w01}if(Pc[i11]===pc){su+=U[i11]*w11;sv+=V[i11]*w11;sw+=w11}
     const ax=Math.min(A_.w-1,Math.max(0,Math.round(su/sw*(A_.w-1)))),ay=Math.min(A_.h-1,Math.max(0,Math.round(sv/sw*(A_.h-1)))),q=(ay*A_.w+ax)*4,uu=su/sw,vv=sv/sw,ia=(uu<-.035||uu>1.035||vv<-.035||vv>1.035)?0:A_.d[q+3]/255;
-    if(ia>0){const sh=Math.min(1.12,Math.max(.5,Math.pow(r,.42)));b[o]=b[o]*(1-ia)+A_.d[q]*sh*ia;b[o+1]=b[o+1]*(1-ia)+A_.d[q+1]*sh*ia;b[o+2]=b[o+2]*(1-ia)+A_.d[q+2]*sh*ia}}
+    if(ia>0){const sh=TW&&!dark?Math.min(1.08,Math.max(.45,Math.pow(tw,.9))):Math.min(1.12,Math.max(.5,Math.pow(r,.42)));b[o]=b[o]*(1-ia)+A_.d[q]*sh*ia;b[o+1]=b[o+1]*(1-ia)+A_.d[q+1]*sh*ia;b[o+2]=b[o+2]*(1-ia)+A_.d[q+2]*sh*ia}}
    if(FD){const tx=((xx*fsc)|0)%FW,ty=((y*fsc)|0)%FW,f=1+(FD[(ty*FW+tx)*4]/128-1)*FST;b[o]*=f;b[o+1]*=f;b[o+2]*=f}
    if(FX.sh&&r>1.05){const hl=Math.min(60,(r-1.05)*FX.sh*90);b[o]+=hl;b[o+1]+=hl;b[o+2]+=hl}
    b[o+3]=Math.min(255,m*255)}}

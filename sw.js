@@ -1,6 +1,6 @@
 // Phabrika — offline support.
 // After editing any file, bump VERSION so every device picks up the change.
-const VERSION = 'v61-2026-11-29';
+const VERSION = 'v62-2026-11-29';
 const CACHE = 'phabrika-' + VERSION;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
@@ -21,6 +21,30 @@ const SHELL = [
 ];
 // Shirt models: fetched in the background after install so every style works offline.
 const MODELS = [
+  "m4/front_w.jpg",
+  "m4/left_w.jpg",
+  "m4/back_w.jpg",
+  "m4/right_w.jpg",
+  "m4p/front_w.jpg",
+  "m4p/left_w.jpg",
+  "m4p/back_w.jpg",
+  "m4p/right_w.jpg",
+  "m4w/front_w.jpg",
+  "m4w/left_w.jpg",
+  "m4w/back_w.jpg",
+  "m4w/right_w.jpg",
+  "m4wp/front_w.jpg",
+  "m4wp/left_w.jpg",
+  "m4wp/back_w.jpg",
+  "m4wp/right_w.jpg",
+  "m4v/front_w.jpg",
+  "m4v/left_w.jpg",
+  "m4v/back_w.jpg",
+  "m4v/right_w.jpg",
+  "m4wv/front_w.jpg",
+  "m4wv/left_w.jpg",
+  "m4wv/back_w.jpg",
+  "m4wv/right_w.jpg",
   "m/ph_mark.png",
   "m/fab_cotton.png",
   "m/fab_poly.png",
