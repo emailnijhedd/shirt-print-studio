@@ -1,6 +1,6 @@
 // Phabrika — offline support.
 // After editing any file, bump VERSION so every device picks up the change.
-const VERSION = 'v65-2026-11-29';
+const VERSION = 'v66-2026-11-29';
 const CACHE = 'phabrika-' + VERSION;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
